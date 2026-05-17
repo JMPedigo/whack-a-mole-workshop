@@ -3,7 +3,7 @@ import { useState } from "react";
 
 export default function GamePage() {
   const { setPage } = useGame();
-  const { score, setScore } = useState(0);
+  const [score, setScore] = useState(0);
   return (
     <>
       <h1>Smack those Moles!</h1>
@@ -19,7 +19,7 @@ export default function GamePage() {
         <li>hole</li>
         <li>hole</li>
         <li>hole</li>
-        <li>mole</li>
+        <li onClick={() => setScore(score + 1)}>mole</li>
         <li>hole</li>
         <li>hole</li>
         <li>hole</li>
