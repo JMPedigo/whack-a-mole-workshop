@@ -1,4 +1,5 @@
 import { useGame } from "./GameContext";
+import GamePage from "./GamePage";
 
 export default function App() {
   const { page, setPage } = useGame();
@@ -10,11 +11,5 @@ export default function App() {
       </>
     );
 
-  if (page === "GAME")
-    return (
-      <>
-        <h1>Smack those Moles!</h1>
-        <button onClick={() => setPage("WELCOME")}>Go Back</button>
-      </>
-    );
+  if (page === "GAME") return <GamePage />;
 }

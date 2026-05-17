@@ -8,7 +8,6 @@ export function GameProvider({ children }) {
   const [page, setPage] = useState("WELCOME");
 
   /** In the main playing area, I need a scoreboard that keeps track of score... */
-  const [scoreBoard, setScoreBoard] = useState(0);
   /**  ... and a field of holes with one mole*/
   const value = { page, setPage };
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
