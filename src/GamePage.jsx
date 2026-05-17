@@ -1,9 +1,8 @@
 import { useGame } from "./GameContext";
-import { useState } from "react";
 
 export default function GamePage() {
-  const { setPage } = useGame();
-  const [score, setScore] = useState(0);
+  const { setPage, score, setScore } = useGame();
+
   return (
     <>
       <h1>Smack those Moles!</h1>
@@ -14,16 +13,16 @@ export default function GamePage() {
         </p>
         <button onClick={() => setPage("WELCOME")}>Go Back</button>
       </section>
-      <ul>
-        <li>hole</li>
-        <li>hole</li>
-        <li>hole</li>
-        <li>hole</li>
-        <li onClick={() => setScore(score + 1)}>mole</li>
-        <li>hole</li>
-        <li>hole</li>
-        <li>hole</li>
-        <li>hole</li>
+      <ul className="field">
+        <li className="hole"></li>
+        <li className="hole"></li>
+        <li className="hole"></li>
+        <li className="hole"></li>
+        <li className="mole" onClick={() => setScore(score + 1)}></li>
+        <li className="hole"></li>
+        <li className="hole"></li>
+        <li className="hole"></li>
+        <li className="hole"></li>
       </ul>
     </>
   );
