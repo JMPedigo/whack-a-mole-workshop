@@ -2,6 +2,9 @@ import { useGame } from "./GameContext";
 
 export default function GamePage() {
   const { setPage, score, setScore } = useGame();
+  const field = Array(9).fill(false);
+  const randomIndex = Math.floor(Math.random() * field.length);
+  field[randomIndex] = true;
 
   return (
     <>
@@ -14,15 +17,17 @@ export default function GamePage() {
         <button onClick={() => setPage("WELCOME")}>Go Back</button>
       </section>
       <ul className="field">
-        <li className="hole"></li>
-        <li className="hole"></li>
-        <li className="hole"></li>
-        <li className="hole"></li>
-        <li className="mole" onClick={() => setScore(score + 1)}></li>
-        <li className="hole"></li>
-        <li className="hole"></li>
-        <li className="hole"></li>
-        <li className="hole"></li>
+        {field.map((isMole, i) =>
+          isMole ? (
+            <li
+              key={i}
+              className="mole"
+              onClick={() => setScore(score + 1)}
+            ></li>
+          ) : (
+            <li key={i} className="hole"></li>
+          ),
+        )}
       </ul>
     </>
   );
