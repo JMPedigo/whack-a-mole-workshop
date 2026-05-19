@@ -14,9 +14,27 @@ export function GameProvider({ children }) {
 
   const whack = () => {
     setScore(score + 1);
-    setField(makeField());
+    setField(makeField(field));
   };
-  const value = { playing, setPlaying, score, setScore, field, whack };
+  const start = () => {
+    setScore(0);
+    setField(makeField());
+    setPlaying(true);
+  };
+
+  const stop = () => {
+    setPlaying(false);
+  };
+  const value = {
+    playing,
+    setPlaying,
+    score,
+    setScore,
+    field,
+    whack,
+    start,
+    stop,
+  };
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 }
 // 3. Create the hook

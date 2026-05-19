@@ -12,6 +12,7 @@ export default function Field() {
 }
 
 function Hole({ hasMole }) {
-  const { moveMole } = useGame();
-  if (hasMole) return <li onClick={moveMole} className="hole mole"></li>;
+  const { whack } = useGame();
+  if (hasMole) return <li onClick={whack} className="hole mole"></li>;
+  return <li className="hole"></li>;
 }
