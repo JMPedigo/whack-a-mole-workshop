@@ -1,6 +1,7 @@
 import { useGame } from "./GameContext";
 
 import Field from "./Field";
+import Welcome from "./Welcome";
 
 export default function App() {
   const { playing } = useGame();
