@@ -1,10 +1,7 @@
 import { useGame } from "./GameContext";
 
 export default function GamePage() {
-  const { setPage, score, setScore } = useGame();
-  const field = Array(9).fill(false);
-  const randomIndex = Math.floor(Math.random() * field.length);
-  field[randomIndex] = true;
+  const { setPage, score, setScore, field } = useGame();
 
   return (
     <>
