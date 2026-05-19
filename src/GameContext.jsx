@@ -6,18 +6,17 @@ const NUM_HOLES = 9;
 const GameContext = createContext();
 // 2. Create the provider (will contain game logic, such as starting the game, or increasing the score)
 export function GameProvider({ children }) {
-  /** I need a welcome screen with a button to start the game and a main playing area, that can be remade over and over again */
-  const [page, setPage] = useState("GAME");
   /** In the main playing area, I need a scoreboard that keeps track of score... */
   const [score, setScore] = useState(0);
   /**  ... and a field of holes with one mole*/
   const [field, setField] = useState(makeField());
+  const [playing, setPlaying] = useState(false);
 
-  const moveMole = () => {
+  const whack = () => {
     setScore(score + 1);
     setField(makeField());
   };
-  const value = { page, setPage, score, setScore, field, moveMole };
+  const value = { playing, setPlaying, score, setScore, field, whack };
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 }
 // 3. Create the hook
